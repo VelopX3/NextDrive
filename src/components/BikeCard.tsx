@@ -2,6 +2,7 @@
 
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
 import { whatsappLink } from "@/lib/site";
+import { sendGAEvent } from "@next/third-parties/google";
 
 export interface BikeType {
   id: string;
@@ -30,7 +31,10 @@ export default function BikeCard({ bike }: { bike: BikeType }) {
       <div className="mt-auto flex justify-center">
         <InteractiveHoverButton
           text="Book"
-          onClick={() => window.open(whatsappLink(`Hi Axom Car Rental, I would like to book the ${bike.name}`), "_blank")}
+          onClick={() => {
+            sendGAEvent("event", "book_click", { vehicle: bike.name, vehicle_type: "bike", value: bike.pricePerDay, currency: "INR" });
+            window.open(whatsappLink(`Hi Axom Car Rental, I would like to book the ${bike.name}`), "_blank");
+          }}
           className="w-48 bg-white border-zinc-200 py-3 shadow-md text-lg"
         />
       </div>

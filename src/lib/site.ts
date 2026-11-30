@@ -10,6 +10,7 @@ export const site = {
   instagram: "https://www.instagram.com/axomcarrental",
   instagramHandle: "@axomcarrental",
   city: "Guwahati, Assam",
+  gaId: "G-T9Z3RHHG0Y",
 };
 
 export const whatsappLink = (text?: string) =>

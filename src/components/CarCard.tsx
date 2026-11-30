@@ -3,6 +3,7 @@
 import { Users, Settings, Fuel, DoorOpen } from "lucide-react";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
 import { whatsappLink } from "@/lib/site";
+import { sendGAEvent } from "@next/third-parties/google";
 
 export interface CarType {
   id: string;
@@ -68,7 +69,10 @@ export default function CarCard({ car }: { car: CarType }) {
       <div className="mt-auto flex justify-center z-20">
         <InteractiveHoverButton 
           text="Book" 
-          onClick={() => window.open(whatsappLink(`Hi Axom Car Rental, I would like to book the ${car.name}`), "_blank")}
+          onClick={() => {
+            sendGAEvent("event", "book_click", { vehicle: car.name, vehicle_type: "car", value: car.pricePerDay, currency: "INR" });
+            window.open(whatsappLink(`Hi Axom Car Rental, I would like to book the ${car.name}`), "_blank");
+          }}
           className="w-48 bg-white border-zinc-200 py-3 shadow-md text-lg"
         />
       </div>
