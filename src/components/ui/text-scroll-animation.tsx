@@ -20,7 +20,7 @@ const CharacterV1 = ({
 
   return (
     <motion.span
-      className={cn("inline-block text-orange-500", isSpace && "w-4 lg:w-8")}
+      className={cn("inline-block text-primary", isSpace && "w-4 lg:w-8")}
     >
       {char}
     </motion.span>

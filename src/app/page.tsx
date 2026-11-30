@@ -5,11 +5,12 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingButton from "@/components/FloatingButton";
 import CarCard from "@/components/CarCard";
+import BikeCard from "@/components/BikeCard";
 import Reviews from "@/components/Reviews";
 import Gallery from "@/components/Gallery";
 import Faq from "@/components/Faq";
 import { BadgeTag } from "@/components/ui/badge-tag";
-import { seedCars } from "@/lib/data";
+import { seedCars, seedBikes } from "@/lib/data";
 import { MapPin, Calendar, Search } from "lucide-react";
 
 export default function Home() {
@@ -129,7 +130,7 @@ export default function Home() {
 
           <button 
             onClick={handleSearch}
-            className="bg-primary text-white md:w-32 py-4 md:py-0 md:h-14 rounded-2xl md:rounded-full font-bold hover:bg-orange-600 transition-colors shrink-0 mt-2 md:mt-0"
+            className="bg-primary text-white md:w-32 py-4 md:py-0 md:h-14 rounded-2xl md:rounded-full font-bold hover:bg-red-700 transition-colors shrink-0 mt-2 md:mt-0"
           >
             Search
           </button>
@@ -138,11 +139,30 @@ export default function Home() {
 
       <main className="flex-1 pb-20">
         {/* Fleet Section */}
-        <section id="fleet" className="pb-20">
+        <section id="fleet" className="pb-20 scroll-mt-8">
           <div className="container mx-auto px-4 lg:px-20">
+            <div className="text-center mb-4">
+              <p className="text-xs text-zinc-400 uppercase font-bold tracking-widest mb-2">Our Fleet</p>
+              <h2 className="text-3xl font-bold">Cars on Rent</h2>
+              <p className="text-zinc-500 mt-2">Self drive or with a chauffeur. Doorstep delivery in Guwahati.</p>
+            </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-8 gap-y-16">
               {seedCars.map((car) => (
                 <CarCard key={car.id} car={car} />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="bikes" className="pb-20 scroll-mt-8">
+          <div className="container mx-auto px-4 lg:px-20">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl font-bold">Bikes on Rent</h2>
+              <p className="text-zinc-500 mt-2">Explore Guwahati and the Northeast on two wheels.</p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-8">
+              {seedBikes.map((bike) => (
+                <BikeCard key={bike.id} bike={bike} />
               ))}
             </div>
           </div>

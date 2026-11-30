@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Mail, Phone, Menu, X } from "lucide-react";
 import { useState } from "react";
+import { site } from "@/lib/site";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -13,7 +14,7 @@ export default function Navbar() {
         {/* Left Side Navigation */}
         <div className="flex items-center justify-between w-full md:w-auto md:gap-12">
           <Link href="/" className="flex items-center space-x-2">
-            <img src="/logo.png" alt="DriveNext Logo" className="h-8 md:h-10 w-auto" />
+            <img src="/logo.png" alt="Axom Car Rental logo" className="h-10 md:h-14 w-auto" />
           </Link>
           
           {/* Hamburger Icon */}
@@ -30,6 +31,9 @@ export default function Navbar() {
             <Link href="#fleet" className="transition-colors hover:text-primary">
               Our fleet
             </Link>
+            <Link href="#bikes" className="transition-colors hover:text-primary">
+              Bikes
+            </Link>
             <Link href="#gallery" className="transition-colors hover:text-primary">
               Gallery
             </Link>
@@ -41,14 +45,14 @@ export default function Navbar() {
 
         {/* Right Side Contact Info - Desktop */}
         <div className="hidden md:flex items-center gap-8 text-sm font-bold text-white z-10">
-          <div className="flex items-center gap-2 hover:opacity-80 transition-opacity cursor-pointer">
+          <a href={`mailto:${site.email}`} className="flex items-center gap-2 hover:opacity-80 transition-opacity" aria-label="Email us">
             <Mail className="w-4 h-4" />
-            <span className="hidden lg:inline">info@drivenext.com</span>
-          </div>
-          <div className="flex items-center gap-2 hover:opacity-80 transition-opacity cursor-pointer">
+            <span className="hidden lg:inline">{site.email}</span>
+          </a>
+          <a href={`tel:${site.phone}`} className="flex items-center gap-2 hover:opacity-80 transition-opacity" aria-label="Call us">
             <Phone className="w-4 h-4" />
-            <span className="hidden lg:inline">+91 91962 73197</span>
-          </div>
+            <span className="hidden lg:inline">{site.phoneDisplay}</span>
+          </a>
         </div>
       </div>
 
@@ -59,6 +63,9 @@ export default function Navbar() {
             <Link href="#fleet" onClick={() => setIsOpen(false)} className="transition-colors hover:text-primary">
               Our fleet
             </Link>
+            <Link href="#bikes" onClick={() => setIsOpen(false)} className="transition-colors hover:text-primary">
+              Bikes
+            </Link>
             <Link href="#gallery" onClick={() => setIsOpen(false)} className="transition-colors hover:text-primary">
               Gallery
             </Link>
@@ -68,18 +75,18 @@ export default function Navbar() {
           </nav>
           
           <div className="flex flex-col gap-4 text-sm font-bold text-white">
-            <div className="flex items-center gap-3">
+            <a href={`mailto:${site.email}`} className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center">
                 <Mail className="w-4 h-4 text-primary" />
               </div>
-              <span>info@drivenext.com</span>
-            </div>
-            <div className="flex items-center gap-3">
+              <span>{site.email}</span>
+            </a>
+            <a href={`tel:${site.phone}`} className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center">
                 <Phone className="w-4 h-4 text-primary" />
               </div>
-              <span>+91 91962 73197</span>
-            </div>
+              <span>{site.phoneDisplay}</span>
+            </a>
           </div>
         </div>
       )}

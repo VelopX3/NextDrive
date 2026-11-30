@@ -5,13 +5,13 @@ const reviews = [
     name: "Rituraj Saikia",
     location: "Guwahati",
     rating: 5,
-    text: "Very smooth experience with DriveNext. The team was professional, helpful, and made the whole process easy. Really happy with the service."
+    text: "Very smooth experience with Axom Car Rental. The team was professional, helpful, and made the whole process easy. Really happy with the service."
   },
   {
     name: "Priyanka Bora",
     location: "Jorhat",
     rating: 5,
-    text: "Excellent service! Everything was explained clearly and the staff were very supportive throughout. Would definitely recommend DriveNext."
+    text: "Excellent service! Everything was explained clearly and the staff were very supportive throughout. Would definitely recommend Axom Car Rental."
   },
   {
     name: "Anupam Dutta",
@@ -23,7 +23,7 @@ const reviews = [
     name: "Nandita Hazarika",
     location: "Tezpur",
     rating: 5,
-    text: "Had a great experience with DriveNext. The process was simple and hassle-free, and the team was very friendly. Definitely worth recommending."
+    text: "Had a great experience with Axom Car Rental. The process was simple and hassle-free, and the team was very friendly. Definitely worth recommending."
   },
   {
     name: "Debajit Gogoi",
@@ -35,7 +35,7 @@ const reviews = [
     name: "Monika Saikia",
     location: "Nagaon",
     rating: 5,
-    text: "Loved the experience with DriveNext. Friendly staff, quick communication, and excellent service. Would happily choose them again."
+    text: "Loved the experience with Axom Car Rental. Friendly staff, quick communication, and excellent service. Would happily choose them again."
   },
   {
     name: "Abhijit Kalita",

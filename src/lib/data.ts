@@ -39,3 +39,11 @@ export const seedCars = [
   image: imageMap[car.name] || "/cars/Toyota fortuner.avif",
   ...car
 }));
+
+export const seedBikes = [
+  { name: "Royal Enfield Classic 350", pricePerDay: 1200, image: "/bikes/royal-enfield-classic-350.jpg", type: "Cruiser" },
+  { name: "Royal Enfield Himalayan", pricePerDay: 1500, image: "/bikes/royal-enfield-himalayan.jpg", type: "Adventure" },
+  { name: "Bajaj Pulsar NS200", pricePerDay: 1000, image: "/bikes/bajaj-pulsar-ns200.jpg", type: "Sport" },
+  { name: "TVS Apache RTR 160", pricePerDay: 900, image: "/bikes/tvs-apache-rtr-160.jpg", type: "Sport" },
+  { name: "Honda Activa 125", pricePerDay: 600, image: "/bikes/honda-activa-125.jpg", type: "Scooter" },
+].map((bike, i) => ({ id: `b${i + 1}`, ...bike }));

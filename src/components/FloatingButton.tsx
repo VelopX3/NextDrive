@@ -1,16 +1,17 @@
 "use client";
 
 import { Phone, MessageCircle } from "lucide-react";
+import { site, whatsappLink } from "@/lib/site";
 
 export default function FloatingButton() {
-  const phoneNumber = "+919196273197";
-  const whatsappUrl = `https://wa.me/${phoneNumber.replace("+", "")}`;
+  const phoneNumber = site.phone;
+  const whatsappUrl = whatsappLink("Hi Axom Car Rental, I want to rent a vehicle.");
 
   return (
     <div className="fixed bottom-6 right-6 flex flex-col gap-4 z-50">
       <a
         href={`tel:${phoneNumber}`}
-        className="bg-primary text-white p-4 rounded-full shadow-lg hover:bg-orange-600 transition-colors flex items-center justify-center group relative"
+        className="bg-primary text-white p-4 rounded-full shadow-lg hover:bg-red-700 transition-colors flex items-center justify-center group relative"
         aria-label="Call Us"
       >
         <Phone className="w-6 h-6" />

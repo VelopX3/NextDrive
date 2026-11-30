@@ -1,0 +1,16 @@
+export const site = {
+  name: "Axom Car Rental",
+  tagline: "Car and Bike Rental",
+  url: "https://axomcarrental.com",
+  domain: "axomcarrental.com",
+  email: "Rentalaxomcar@gmail.com",
+  phoneDisplay: "+91 93654 87276",
+  phone: "+919365487276",
+  whatsapp: "919365487276",
+  instagram: "https://www.instagram.com/axomcarrental",
+  instagramHandle: "@axomcarrental",
+  city: "Guwahati, Assam",
+};
+
+export const whatsappLink = (text?: string) =>
+  `https://wa.me/${site.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ""}`;

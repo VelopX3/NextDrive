@@ -2,6 +2,7 @@
 
 import { Users, Settings, Fuel, DoorOpen } from "lucide-react";
 import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
+import { whatsappLink } from "@/lib/site";
 
 export interface CarType {
   id: string;
@@ -28,7 +29,7 @@ export default function CarCard({ car }: { car: CarType }) {
         </div>
         <div className="text-right">
           <p className="text-xs text-muted-foreground uppercase font-semibold">From</p>
-          <p className="text-lg font-extrabold text-foreground">{car.pricePerDay} ₹</p>
+          <p className="text-lg font-extrabold text-foreground">₹{car.pricePerDay.toLocaleString("en-IN")}<span className="text-xs font-semibold text-muted-foreground">/day</span></p>
         </div>
       </div>
 
@@ -65,7 +66,7 @@ export default function CarCard({ car }: { car: CarType }) {
       <div className="mt-auto flex justify-center z-20">
         <InteractiveHoverButton 
           text="Book" 
-          onClick={() => window.open(`https://wa.me/919196273197?text=Hi, I would like to book the ${car.name}`, "_blank")}
+          onClick={() => window.open(whatsappLink(`Hi Axom Car Rental, I would like to book the ${car.name}`), "_blank")}
           className="w-48 bg-white border-zinc-200 py-3 shadow-md text-lg"
         />
       </div>

@@ -75,7 +75,7 @@ export default function Faq() {
       <div className="container mx-auto px-4 lg:px-20 max-w-4xl">
         <div className="text-center mb-12">
           <h2 className="text-4xl font-bold text-zinc-900 mb-4">Frequently Asked Questions</h2>
-          <p className="text-zinc-500">Everything you need to know about renting a car with DriveNext.</p>
+          <p className="text-zinc-500">Everything you need to know about renting a car with Axom Car Rental.</p>
         </div>
 
         <div className="space-y-4">
@@ -91,7 +91,7 @@ export default function Faq() {
                 <span className="font-semibold text-zinc-800 text-lg">{faq.question}</span>
                 <ChevronDown 
                   className={cn(
-                    "w-5 h-5 text-orange-500 transition-transform duration-300 flex-shrink-0 ml-4", 
+                    "w-5 h-5 text-primary transition-transform duration-300 flex-shrink-0 ml-4", 
                     openIndex === index ? "rotate-180" : ""
                   )} 
                 />

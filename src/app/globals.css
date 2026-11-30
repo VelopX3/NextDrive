@@ -3,7 +3,7 @@
 :root {
   --background: #f8fafc; /* Very light slate/gray for the page background */
   --foreground: #0f172a; /* Slate 900 for text */
-  --primary: #f59e0b;    /* Amber 500 - matching the yellow-orange reference */
+  --primary: #e33928;    /* Axom brand red (from logo) */
   --primary-foreground: #ffffff;
   --card: #ffffff;       /* Pure white for cards */
 }
