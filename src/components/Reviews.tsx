@@ -62,7 +62,7 @@ export default function Reviews() {
     <section className="py-20 bg-zinc-50" id="reviews">
       <div className="container mx-auto px-4 lg:px-20">
         <div className="text-center mb-16">
-          <p className="text-xs text-zinc-400 uppercase font-bold tracking-widest mb-2">Testimonials</p>
+          <p className="text-xs text-zinc-500 uppercase font-bold tracking-widest mb-2">Testimonials</p>
           <h2 className="text-3xl font-bold">What Our Customers Say</h2>
         </div>
         
@@ -79,7 +79,7 @@ export default function Reviews() {
               </p>
               <div className="mt-auto">
                 <p className="font-bold text-foreground">{review.name}</p>
-                <p className="text-sm text-zinc-400 font-medium">{review.location}</p>
+                <p className="text-sm text-zinc-500 font-medium">{review.location}</p>
               </div>
             </div>
           ))}

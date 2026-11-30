@@ -14,7 +14,7 @@ export default function Navbar() {
         {/* Left Side Navigation */}
         <div className="flex items-center justify-between w-full md:w-auto md:gap-12">
           <Link href="/" className="flex items-center space-x-2">
-            <img src="/logo.png" alt="Axom Car Rental – car and bike rental in Guwahati" className="h-10 md:h-14 w-auto" />
+            <img src="/logo.webp" width={480} height={164} alt="Axom Car Rental – car and bike rental in Guwahati" className="h-10 md:h-14 w-auto" />
           </Link>
           
           {/* Hamburger Icon */}
@@ -45,11 +45,11 @@ export default function Navbar() {
 
         {/* Right Side Contact Info - Desktop */}
         <div className="hidden md:flex items-center gap-8 text-sm font-bold text-white z-10">
-          <a href={`mailto:${site.email}`} className="flex items-center gap-2 hover:opacity-80 transition-opacity" aria-label="Email us">
+          <a href={`mailto:${site.email}`} className="flex items-center gap-2 hover:opacity-80 transition-opacity">
             <Mail className="w-4 h-4" />
             <span className="hidden lg:inline">{site.email}</span>
           </a>
-          <a href={`tel:${site.phone}`} className="flex items-center gap-2 hover:opacity-80 transition-opacity" aria-label="Call us">
+          <a href={`tel:${site.phone}`} className="flex items-center gap-2 hover:opacity-80 transition-opacity">
             <Phone className="w-4 h-4" />
             <span className="hidden lg:inline">{site.phoneDisplay}</span>
           </a>

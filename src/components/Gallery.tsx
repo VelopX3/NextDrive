@@ -7,7 +7,7 @@ export default function Gallery() {
     <section className="py-20 bg-white" id="gallery">
       <div className="container mx-auto px-4 lg:px-20">
         <div className="text-center mb-12">
-          <p className="text-xs text-zinc-400 uppercase font-bold tracking-widest mb-2">Build Trust</p>
+          <p className="text-xs text-zinc-500 uppercase font-bold tracking-widest mb-2">Build Trust</p>
           <h2 className="text-3xl font-bold">Our Happy Customers &amp; Cars</h2>
           <a
             href={site.instagram}

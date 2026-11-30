@@ -8,14 +8,14 @@ export default function Footer() {
     <footer id="contact" className="bg-black text-white py-12 border-t border-white/10">
       <div className="container mx-auto px-4 lg:px-20 grid gap-10 md:grid-cols-3 items-start">
         <div className="flex flex-col items-center md:items-start gap-4 text-center md:text-left">
-          <img src="/logo.png" alt="Axom Car Rental logo" className="h-16 w-auto" />
+          <img src="/logo.webp" width={480} height={164} alt="Axom Car Rental logo" className="h-16 w-auto" />
           <p className="text-sm text-white/60 max-w-xs">
             Self-drive and chauffeur-driven cars and bikes on rent in {site.city}. Doorstep delivery in Guwahati.
           </p>
         </div>
 
         <div className="flex flex-col items-center md:items-start gap-3 text-sm">
-          <p className="text-xs font-bold uppercase tracking-widest text-white/40 mb-1">Contact</p>
+          <p className="text-xs font-bold uppercase tracking-widest text-white/60 mb-1">Contact</p>
           <a href={`tel:${site.phone}`} className="flex items-center gap-3 hover:text-primary transition-colors">
             <Phone className="w-4 h-4 text-primary" /> {site.phoneDisplay}
           </a>
@@ -28,7 +28,7 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col items-center md:items-start gap-3 text-sm">
-          <p className="text-xs font-bold uppercase tracking-widest text-white/40 mb-1">Follow &amp; Chat</p>
+          <p className="text-xs font-bold uppercase tracking-widest text-white/60 mb-1">Follow &amp; Chat</p>
           <a
             href={site.instagram}
             target="_blank"
@@ -49,7 +49,7 @@ export default function Footer() {
       </div>
 
       <div className="container mx-auto px-4 lg:px-20 mt-10">
-        <p className="text-xs font-bold uppercase tracking-widest text-white/40 mb-3 text-center md:text-left">Rentals in Guwahati</p>
+        <p className="text-xs font-bold uppercase tracking-widest text-white/60 mb-3 text-center md:text-left">Rentals in Guwahati</p>
         <ul className="flex flex-wrap justify-center md:justify-start gap-x-6 gap-y-2 text-sm text-white/70">
           {landingPages.map((p) => (
             <li key={p.slug}>
@@ -59,7 +59,7 @@ export default function Footer() {
         </ul>
       </div>
 
-      <div className="container mx-auto px-4 lg:px-20 mt-10 pt-6 border-t border-white/10 text-center text-xs text-white/40">
+      <div className="container mx-auto px-4 lg:px-20 mt-10 pt-6 border-t border-white/10 text-center text-xs text-white/60">
         © {new Date().getFullYear()} {site.name} · {site.domain}
       </div>
     </footer>

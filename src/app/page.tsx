@@ -93,6 +93,7 @@ export default function Home() {
           <div className="flex items-center gap-3 px-2 md:px-6 flex-1 text-zinc-600 w-full border-b md:border-b-0 md:border-r border-zinc-100 pb-3 md:pb-0">
             <MapPin className="w-5 h-5 shrink-0 text-zinc-400" />
             <select 
+              aria-label="Pick-up location"
               value={location}
               onChange={(e) => setLocation(e.target.value)}
               className="bg-transparent border-none outline-none w-full font-medium cursor-pointer text-sm md:text-base py-1"
@@ -107,9 +108,10 @@ export default function Home() {
           <div className="flex items-center gap-3 px-2 md:px-6 flex-1 text-zinc-600 w-full border-b md:border-b-0 md:border-r border-zinc-100 pb-3 md:pb-0">
             <Calendar className="w-5 h-5 shrink-0 text-zinc-400" />
             <div className="flex flex-col w-full">
-              <span className="text-[10px] text-zinc-400 font-bold uppercase tracking-wider mb-0.5">Pick-up Date</span>
+              <span className="text-[10px] text-zinc-500 font-bold uppercase tracking-wider mb-0.5">Pick-up Date</span>
               <input 
                 type="date" 
+                aria-label="Pick-up date"
                 value={pickupDate}
                 min={minDate}
                 onChange={(e) => setPickupDate(e.target.value)}
@@ -121,9 +123,10 @@ export default function Home() {
           <div className="flex items-center gap-3 px-2 md:px-6 flex-1 text-zinc-600 w-full pb-3 md:pb-0">
             <Calendar className="w-5 h-5 shrink-0 text-zinc-400" />
             <div className="flex flex-col w-full">
-              <span className="text-[10px] text-zinc-400 font-bold uppercase tracking-wider mb-0.5">Return Date</span>
+              <span className="text-[10px] text-zinc-500 font-bold uppercase tracking-wider mb-0.5">Return Date</span>
               <input 
                 type="date" 
+                aria-label="Return date"
                 value={returnDate}
                 min={pickupDate || minDate}
                 onChange={(e) => setReturnDate(e.target.value)}
@@ -146,7 +149,7 @@ export default function Home() {
         <section id="fleet" className="pb-20 scroll-mt-8">
           <div className="container mx-auto px-4 lg:px-20">
             <div className="text-center mb-4">
-              <p className="text-xs text-zinc-400 uppercase font-bold tracking-widest mb-2">Our Fleet</p>
+              <p className="text-xs text-zinc-500 uppercase font-bold tracking-widest mb-2">Our Fleet</p>
               <h2 className="text-3xl font-bold">Cars on Rent</h2>
               <p className="text-zinc-500 mt-2">Self drive or with a chauffeur. Doorstep delivery in Guwahati.</p>
             </div>
@@ -177,7 +180,7 @@ export default function Home() {
         <section id="services" className="pb-20 scroll-mt-8">
           <div className="container mx-auto px-4 lg:px-20">
             <div className="text-center mb-12 max-w-3xl mx-auto">
-              <p className="text-xs text-zinc-400 uppercase font-bold tracking-widest mb-2">Why choose Axom?</p>
+              <p className="text-xs text-zinc-500 uppercase font-bold tracking-widest mb-2">Why choose Axom?</p>
               <h2 className="text-3xl font-bold">Self Drive &amp; Chauffeur Car Rental in Guwahati</h2>
               <p className="text-zinc-500 mt-3">
                 Axom Car Rental is a local car and bike rental in Guwahati, Assam. Rent a well-maintained hatchback,

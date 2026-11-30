@@ -1,20 +1,20 @@
 const imageMap: Record<string, string> = {
-  "Maruti Suzuki Swift": "/cars/Maruti Suzuki Swift.avif",
-  "Maruti Suzuki Dzire": "/cars/Maruti Suzuki Dzire.avif",
-  "Hyundai Grand i10 Nios": "/cars/Hyundai Grand i10 Nios.png",
-  "Hyundai Aura": "/cars/Hyundai Aura.png",
-  "Hyundai i20": "/cars/hyundai i20.avif",
-  "Maruti Suzuki Ertiga": "/cars/Maruti Suzuki Ertiga.avif",
-  "Maruti Suzuki XL6": "/cars/Maruti Suzuki XL6.avif",
-  "Kia Carens": "/cars/Kia Carens.webp",
-  "Toyota Innova Crysta": "/cars/Toyota Innova Crysta.avif",
-  "Toyota Innova Hycross": "/cars/Innova Hycross.webp",
-  "Mahindra Scorpio": "/cars/Mahindra Scorpio.avif",
-  "Mahindra Scorpio-N": "/cars/Mahindra Scorpio-N.avif",
-  "Mahindra Thar": "/cars/Mahindra Thar.avif",
-  "Kia Seltos": "/cars/Kia Seltos.jpg",
-  "Hyundai Creta": "/cars/Hyundai Creta.webp",
-  "Toyota Fortuner": "/cars/Toyota fortuner.avif"
+  "Maruti Suzuki Swift": "/cars/maruti-suzuki-swift.webp",
+  "Maruti Suzuki Dzire": "/cars/maruti-suzuki-dzire.webp",
+  "Hyundai Grand i10 Nios": "/cars/hyundai-grand-i10-nios.webp",
+  "Hyundai Aura": "/cars/hyundai-aura.webp",
+  "Hyundai i20": "/cars/hyundai-i20.webp",
+  "Maruti Suzuki Ertiga": "/cars/maruti-suzuki-ertiga.webp",
+  "Maruti Suzuki XL6": "/cars/maruti-suzuki-xl6.webp",
+  "Kia Carens": "/cars/kia-carens.webp",
+  "Toyota Innova Crysta": "/cars/toyota-innova-crysta.webp",
+  "Toyota Innova Hycross": "/cars/innova-hycross.webp",
+  "Mahindra Scorpio": "/cars/mahindra-scorpio.webp",
+  "Mahindra Scorpio-N": "/cars/mahindra-scorpio-n.webp",
+  "Mahindra Thar": "/cars/mahindra-thar.webp",
+  "Kia Seltos": "/cars/kia-seltos.webp",
+  "Hyundai Creta": "/cars/hyundai-creta.webp",
+  "Toyota Fortuner": "/cars/toyota-fortuner.webp"
 };
 
 export const seedCars = [
@@ -36,7 +36,7 @@ export const seedCars = [
   { name: "Toyota Fortuner", seats: 7, pricePerDay: 4500, doors: 4, fuel: "Diesel", transmission: "Automatic" },
 ].map((car, i) => ({
   id: String(i + 1),
-  image: imageMap[car.name] || "/cars/Toyota fortuner.avif",
+  image: imageMap[car.name] || "/cars/toyota-fortuner.webp",
   ...car
 }));
 
