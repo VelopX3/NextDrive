@@ -14,7 +14,7 @@ export default function Navbar() {
         {/* Left Side Navigation */}
         <div className="flex items-center justify-between w-full md:w-auto md:gap-12">
           <Link href="/" className="flex items-center space-x-2">
-            <img src="/logo.png" alt="Axom Car Rental logo" className="h-10 md:h-14 w-auto" />
+            <img src="/logo.png" alt="Axom Car Rental – car and bike rental in Guwahati" className="h-10 md:h-14 w-auto" />
           </Link>
           
           {/* Hamburger Icon */}

@@ -24,7 +24,7 @@ export default function BikeCard({ bike }: { bike: BikeType }) {
       </div>
 
       <div className="my-5 rounded-2xl overflow-hidden bg-zinc-100 aspect-[16/10]">
-        <img src={bike.image} alt={bike.name} loading="lazy" className="w-full h-full object-cover" />
+        <img src={bike.image} alt={`${bike.name} on rent in Guwahati`} loading="lazy" className="w-full h-full object-cover" />
       </div>
 
       <div className="mt-auto flex justify-center">

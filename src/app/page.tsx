@@ -53,6 +53,9 @@ export default function Home() {
             loop 
             muted 
             playsInline
+            preload="metadata"
+            poster="/hero-poster.jpg"
+            aria-hidden="true"
             className="w-full h-full object-cover"
           >
             <source src="/hero-video.mp4" type="video/mp4" />
@@ -68,11 +71,11 @@ export default function Home() {
             className="mb-4 md:mb-6 w-fit" 
           />
           <h1 className="font-bold text-white leading-[1.1] drop-shadow-lg max-w-3xl" style={{ fontSize: 'clamp(2.5rem, 5vw + 1rem, 4.5rem)' }}>
-            Looking to rent a car<br />or motorbike in Guwahati?
+            Car &amp; Bike Rental<br />in Guwahati
           </h1>
           <p className="text-white/90 mt-4 md:mt-6 max-w-xl text-base md:text-lg drop-shadow-md font-medium">
-            You can check available vehicles for your dates here.<br className="hidden md:block" />
-            Please, choose Pick-up/Return date and time in the form.
+            Self-drive and chauffeur-driven cars from ₹1,700/day and bikes from ₹600/day.
+            Doorstep delivery across Guwahati, including the airport and railway station.
           </p>
         </div>
 
@@ -163,6 +166,35 @@ export default function Home() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-8">
               {seedBikes.map((bike) => (
                 <BikeCard key={bike.id} bike={bike} />
+              ))}
+            </div>
+          </div>
+        </section>
+
+
+        {/* Services Section */}
+        <section id="services" className="pb-20 scroll-mt-8">
+          <div className="container mx-auto px-4 lg:px-20">
+            <div className="text-center mb-12 max-w-3xl mx-auto">
+              <p className="text-xs text-zinc-400 uppercase font-bold tracking-widest mb-2">Why choose Axom?</p>
+              <h2 className="text-3xl font-bold">Self Drive &amp; Chauffeur Car Rental in Guwahati</h2>
+              <p className="text-zinc-500 mt-3">
+                Axom Car Rental is a local car and bike rental in Guwahati, Assam. Rent a well-maintained hatchback,
+                sedan, SUV or MUV for city travel, business meetings, family trips or a road trip across the Northeast,
+                with 24/7 support on call and WhatsApp.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {[
+                { title: "Self Drive Cars", text: "Drive on your own terms. Pick a Swift, Dzire, i20, Creta, Thar or Innova and explore Guwahati at your pace." },
+                { title: "Car Rental with Driver", text: "Relax with an experienced local chauffeur for airport transfers, weddings, business travel and sightseeing." },
+                { title: "Outstation Trips", text: "Comfortable long drives from Guwahati to Shillong, Cherrapunji, Kaziranga, Tawang and across the Northeast." },
+                { title: "Bike & Scooty Rental", text: "Royal Enfield Classic 350 and Himalayan, Pulsar, Apache and Activa on rent by the day." },
+              ].map((item) => (
+                <div key={item.title} className="bg-white rounded-3xl p-6 border border-zinc-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
+                  <h3 className="text-lg font-bold mb-2">{item.title}</h3>
+                  <p className="text-sm text-zinc-500 leading-relaxed">{item.text}</p>
+                </div>
               ))}
             </div>
           </div>

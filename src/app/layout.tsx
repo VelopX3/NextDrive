@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/site";
+import { jsonLd } from "@/lib/schema";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -17,7 +18,15 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: "Axom Car Rental | Car & Bike Rental in Guwahati",
   description:
-    "Rent self-drive and chauffeur-driven cars and bikes in Guwahati, Assam. Swift, Dzire, Ertiga, Innova, Royal Enfield and more. Doorstep delivery. Call +91 93654 87276.",
+    "Self-drive & chauffeur car rental and bike rental in Guwahati from ₹600/day. Swift, Innova, Ertiga, Royal Enfield & more. Doorstep & airport delivery.",
+  keywords: [
+    "car rental Guwahati",
+    "self drive car rental Guwahati",
+    "bike rental Guwahati",
+    "car rental with driver Guwahati",
+    "Guwahati airport car rental",
+    "Royal Enfield rent Guwahati",
+  ],
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
@@ -27,6 +36,12 @@ export const metadata: Metadata = {
     description: "Self-drive and chauffeur-driven cars and bikes on rent in Guwahati, Assam.",
     locale: "en_IN",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Axom Car Rental | Car & Bike Rental in Guwahati",
+    description: "Self-drive and chauffeur-driven cars and bikes on rent in Guwahati, Assam.",
+  },
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({
@@ -36,10 +51,14 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="en-IN"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        />
         {children}
       </body>
     </html>

@@ -24,8 +24,10 @@ export default function CarCard({ car }: { car: CarType }) {
       {/* Top row: Brand & Price */}
       <div className="flex justify-between items-start z-10 relative">
         <div>
-          <h3 className="text-xl font-bold text-foreground leading-tight">{brand}</h3>
-          <p className="text-sm text-muted-foreground">{model}</p>
+          <h3 className="leading-tight">
+            <span className="block text-xl font-bold text-foreground">{brand}</span>
+            <span className="block text-sm font-normal text-muted-foreground">{model}</span>
+          </h3>
         </div>
         <div className="text-right">
           <p className="text-xs text-muted-foreground uppercase font-semibold">From</p>
@@ -36,7 +38,7 @@ export default function CarCard({ car }: { car: CarType }) {
       {/* Car Image */}
       <div className="relative h-40 flex items-center justify-center my-4 z-10">
         {car.image ? (
-          <img src={car.image} alt={car.name} className="object-contain w-[110%] h-[110%] max-w-none transform -translate-x-2 drop-shadow-xl" />
+          <img src={car.image} alt={`${car.name} on rent in Guwahati`} loading="lazy" className="object-contain w-[110%] h-[110%] max-w-none transform -translate-x-2 drop-shadow-xl" />
         ) : (
           <div className="w-full h-full bg-zinc-100 rounded-lg flex items-center justify-center">No Image</div>
         )}
