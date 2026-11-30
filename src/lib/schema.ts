@@ -15,7 +15,8 @@ export const jsonLd = [
     "@context": "https://schema.org",
     "@type": "AutoRental",
     "@id": `${site.url}/#business`,
-    name: site.name,
+    name: site.legalName,
+    alternateName: site.name,
     url: site.url,
     logo: `${site.url}/logo.png`,
     image: `${site.url}/opengraph-image.jpg`,
@@ -27,6 +28,7 @@ export const jsonLd = [
     address: { "@type": "PostalAddress", addressLocality: "Guwahati", addressRegion: "Assam", addressCountry: "IN" },
     areaServed: ["Guwahati", "Assam", "Meghalaya", "Arunachal Pradesh", "Northeast India"].map((name) => ({ "@type": "Place", name })),
     sameAs: [site.instagram],
+    knowsAbout: ["Self drive car rental", "Car rental with driver", "Bike rental", "Airport car rental", "Outstation car rental"],
     contactPoint: { "@type": "ContactPoint", telephone: site.phone, contactType: "reservations", availableLanguage: ["English", "Hindi", "Assamese"] },
     hasOfferCatalog: {
       "@type": "OfferCatalog",
@@ -46,7 +48,9 @@ export const jsonLd = [
     publisher: { "@id": `${site.url}/#business` },
     inLanguage: "en-IN",
   },
-  {
+];
+
+export const homeFaqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     mainEntity: faqs.map((f) => ({
@@ -54,5 +58,4 @@ export const jsonLd = [
       name: f.question,
       acceptedAnswer: { "@type": "Answer", text: f.answer.replace(/\n•\s*/g, " ").replace(/\n/g, " ") },
     })),
-  },
-];
+  };

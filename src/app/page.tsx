@@ -6,11 +6,15 @@ import Footer from "@/components/Footer";
 import FloatingButton from "@/components/FloatingButton";
 import CarCard from "@/components/CarCard";
 import BikeCard from "@/components/BikeCard";
-import Reviews from "@/components/Reviews";
 import Gallery from "@/components/Gallery";
 import Faq from "@/components/Faq";
 import { BadgeTag } from "@/components/ui/badge-tag";
 import { seedCars, seedBikes } from "@/lib/data";
+import { whatsappLink } from "@/lib/site";
+import { deliveryAreas } from "@/lib/areas";
+import { guides } from "@/lib/guides";
+import { sendGAEvent } from "@next/third-parties/google";
+import { homeFaqJsonLd } from "@/lib/schema";
 import { MapPin, Calendar, Search } from "lucide-react";
 import Link from "next/link";
 
@@ -19,6 +23,16 @@ export default function Home() {
   const [pickupDate, setPickupDate] = useState("");
   const [returnDate, setReturnDate] = useState("");
   const [minDate, setMinDate] = useState("");
+  // The hero video only plays on larger screens; phones get the still image (faster LCP, less data).
+  const [showVideo, setShowVideo] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)");
+    const update = () => setShowVideo(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   useEffect(() => {
     const today = new Date();
@@ -34,33 +48,54 @@ export default function Home() {
     setMinDate(todayStr);
   }, []);
 
+  const locationNames: Record<string, string> = {
+    Airport: "Guwahati Airport",
+    Railway: "Guwahati Railway Station",
+    City: "Guwahati City",
+  };
+
   const handleSearch = () => {
     if (!location || !pickupDate || !returnDate) {
-      alert("Please select a location, pick-up date, and return date to search for available cars.");
+      alert("Please select a location, pick-up date, and return date to check availability.");
       return;
     }
-    // Scroll to fleet
-    document.getElementById("fleet")?.scrollIntoView({ behavior: "smooth" });
+    const msg = `Hi Axom Car Rental, I want to check availability.\nPick-up: ${locationNames[location] ?? location}\nFrom: ${pickupDate}\nTo: ${returnDate}`;
+    sendGAEvent("event", "contact", { method: "whatsapp", source: "availability_form", page_path: "/" });
+    window.open(whatsappLink(msg), "_blank");
   };
 
   return (
     <div className="bg-background min-h-screen">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeFaqJsonLd).replace(/</g, "\\u003c") }} />
       {/* Hero & Navbar */}
       <div className="relative flex flex-col min-h-[500px] md:min-h-[600px] lg:min-h-[700px] overflow-hidden">
         {/* Full Video Background */}
         <div className="absolute inset-0 w-full h-full">
-          <video 
-            autoPlay 
-            loop 
-            muted 
-            playsInline
-            preload="metadata"
-            poster="/hero-poster.jpg"
+          <img
+            src="/hero-poster.webp"
+            srcSet="/hero-poster-sm.webp 828w, /hero-poster.webp 1280w"
+            sizes="100vw"
+            alt=""
             aria-hidden="true"
-            className="w-full h-full object-cover"
-          >
-            <source src="/hero-video.mp4" type="video/mp4" />
-          </video>
+            width={1280}
+            height={720}
+            fetchPriority="high"
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+          {showVideo && (
+            <video
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="metadata"
+              poster="/hero-poster.webp"
+              aria-hidden="true"
+              className="absolute inset-0 w-full h-full object-cover"
+            >
+              <source src="/hero-video.mp4" type="video/mp4" />
+            </video>
+          )}
           <div className="absolute inset-0 bg-black/50 z-0"></div>
         </div>
         
@@ -137,9 +172,9 @@ export default function Home() {
 
           <button 
             onClick={handleSearch}
-            className="bg-primary text-white md:w-32 py-4 md:py-0 md:h-14 rounded-2xl md:rounded-full font-bold hover:bg-red-700 transition-colors shrink-0 mt-2 md:mt-0"
+            className="bg-primary text-white md:w-auto md:px-6 py-4 md:py-0 md:h-14 rounded-2xl md:rounded-full font-bold hover:bg-red-700 transition-colors shrink-0 mt-2 md:mt-0"
           >
-            Search
+            Check availability
           </button>
         </div>
       </div>
@@ -192,7 +227,7 @@ export default function Home() {
               {[
                 { title: "Self Drive Cars", href: "/self-drive-car-rental-guwahati/", text: "Drive on your own terms. Pick a Swift, Dzire, i20, Creta, Thar or Innova and explore Guwahati at your pace." },
                 { title: "Car Rental with Driver", href: "/car-rental-with-driver-guwahati/", text: "Relax with an experienced local chauffeur for airport transfers, weddings, business travel and sightseeing." },
-                { title: "Outstation Trips", href: "/guwahati-to-shillong-car-rental/", text: "Comfortable long drives from Guwahati to Shillong, Cherrapunji, Kaziranga, Tawang and across the Northeast." },
+                { title: "Outstation Trips", href: "/outstation-car-rental-guwahati/", text: "Comfortable long drives from Guwahati to Shillong, Cherrapunji, Kaziranga, Tawang and across the Northeast." },
                 { title: "Bike & Scooty Rental", href: "/bike-rental-guwahati/", text: "Royal Enfield Classic 350 and Himalayan, Pulsar, Apache and Activa on rent by the day." },
               ].map((item) => (
                 <Link key={item.title} href={item.href} className="group bg-white rounded-3xl p-6 border border-zinc-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:border-primary transition-colors">
@@ -205,8 +240,43 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Reviews Section */}
-        <Reviews />
+        {/* Delivery areas */}
+        <section id="areas" className="pb-20 scroll-mt-8">
+          <div className="container mx-auto px-4 lg:px-20">
+            <div className="text-center mb-8 max-w-3xl mx-auto">
+              <h2 className="text-3xl font-bold">Doorstep Delivery Across Guwahati</h2>
+              <p className="text-zinc-500 mt-3">
+                Get your rental car or bike delivered to your home, hotel or office anywhere in Guwahati,
+                including the airport and railway station.
+              </p>
+            </div>
+            <ul className="flex flex-wrap justify-center gap-2 max-w-5xl mx-auto">
+              {deliveryAreas.map((a) => (
+                <li key={a} className="px-4 py-2 rounded-full bg-white border border-zinc-200 text-sm text-zinc-700">{a}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* Guides */}
+        <section id="guides" className="pb-20 scroll-mt-8">
+          <div className="container mx-auto px-4 lg:px-20">
+            <div className="text-center mb-8">
+              <p className="text-xs text-zinc-500 uppercase font-bold tracking-widest mb-2">Plan your trip</p>
+              <h2 className="text-3xl font-bold">Guwahati Car Rental &amp; Road Trip Guides</h2>
+            </div>
+            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {guides.map((g) => (
+                <li key={g.slug}>
+                  <Link href={`/guides/${g.slug}/`} className="block h-full bg-white rounded-3xl p-6 border border-zinc-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:border-primary transition-colors">
+                    <h3 className="font-bold mb-2">{g.h1}</h3>
+                    <p className="text-sm text-zinc-500 leading-relaxed">{g.description}</p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
 
         {/* Gallery Section */}
         <Gallery />

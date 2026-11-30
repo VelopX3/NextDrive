@@ -2,6 +2,7 @@ import { Camera, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import Link from "next/link";
 import { site, whatsappLink } from "@/lib/site";
 import { landingPages } from "@/lib/landing";
+import { guides } from "@/lib/guides";
 
 export default function Footer() {
   return (
@@ -56,11 +57,20 @@ export default function Footer() {
               <Link href={`/${p.slug}/`} className="hover:text-primary transition-colors">{p.navLabel}</Link>
             </li>
           ))}
+          <li><Link href="/contact/" className="hover:text-primary transition-colors">Contact</Link></li>
+        </ul>
+        <p className="text-xs font-bold uppercase tracking-widest text-white/60 mt-6 mb-3 text-center md:text-left">Guides</p>
+        <ul className="flex flex-wrap justify-center md:justify-start gap-x-6 gap-y-2 text-sm text-white/70">
+          {guides.map((g) => (
+            <li key={g.slug}>
+              <Link href={`/guides/${g.slug}/`} className="hover:text-primary transition-colors">{g.h1}</Link>
+            </li>
+          ))}
         </ul>
       </div>
 
       <div className="container mx-auto px-4 lg:px-20 mt-10 pt-6 border-t border-white/10 text-center text-xs text-white/60">
-        © {new Date().getFullYear()} {site.name} · {site.domain}
+        © {new Date().getFullYear()} {site.legalName} · {site.domain}
       </div>
     </footer>
   );

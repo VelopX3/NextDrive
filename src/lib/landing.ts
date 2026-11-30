@@ -55,13 +55,13 @@ export const landingPages: LandingPage[] = [
   {
     slug: "car-rental-with-driver-guwahati",
     navLabel: "Car Rental with Driver",
-    title: "Car Rental with Driver in Guwahati | Chauffeur Cars | Axom",
+    title: "Car Rental with Driver & Taxi Service in Guwahati | Axom",
     description:
       "Hire a car with driver in Guwahati for airport transfers, sightseeing, weddings and outstation trips. Sedans, Ertiga, Innova Crysta & Hycross. Call now.",
     h1: "Car Rental with Driver in Guwahati",
     lead: "Sit back and relax. Hire a chauffeur-driven car in Guwahati with an experienced local driver who knows the city and the hills.",
     body: [
-      "Not everyone wants to drive in an unfamiliar city or on mountain roads. With Axom Car Rental's chauffeur-driven service you get a comfortable car and a professional local driver for as long as you need.",
+      "Not everyone wants to drive in an unfamiliar city or on mountain roads. With Axom Car Rental's chauffeur-driven service, a private taxi in Guwahati booked for as long as you need, you get a comfortable car and a professional local driver.",
       "Book a car with driver for Guwahati Airport pick-up and drop, Kamakhya Temple and city sightseeing, business meetings, weddings and family functions, or outstation trips to Shillong, Cherrapunji, Kaziranga and Tawang.",
       "Choose from sedans like the Maruti Suzuki Dzire and Hyundai Aura, or spacious 7-seaters like the Maruti Suzuki Ertiga, Kia Carens, Toyota Innova Crysta and Innova Hycross for larger groups. Call or WhatsApp us with your date, pick-up point and route for a quote.",
     ],
@@ -129,7 +129,7 @@ export const landingPages: LandingPage[] = [
   {
     slug: "guwahati-airport-car-rental",
     navLabel: "Guwahati Airport Car Rental",
-    title: "Guwahati Airport Car Rental | Self Drive & With Driver | Axom",
+    title: "Guwahati Airport Car Rental & Taxi | Self Drive or Driver",
     description:
       "Car rental at Guwahati Airport (LGBI). Get a self-drive or chauffeur-driven car delivered at arrivals. Swift, Dzire, Ertiga, Innova & more. Book on WhatsApp.",
     h1: "Car Rental at Guwahati Airport",
@@ -197,6 +197,43 @@ export const landingPages: LandingPage[] = [
       {
         question: "Can I take a self-drive car to Meghalaya?",
         answer: "Yes, outstation travel is allowed for selected cars. Tell us your route while booking.",
+      },
+    ],
+  },
+  {
+    slug: "outstation-car-rental-guwahati",
+    navLabel: "Outstation Car Rental",
+    title: "Outstation Car Rental from Guwahati | Shillong, Kaziranga",
+    description:
+      "Outstation car rental from Guwahati to Shillong, Kaziranga, Tawang and across the Northeast. Self-drive or with driver, 5 and 7-seaters. Quote on WhatsApp.",
+    h1: "Outstation Car Rental from Guwahati",
+    lead: "Road trips across the Northeast start in Guwahati. Rent a self-drive car or a car with driver for Meghalaya, Kaziranga, Arunachal Pradesh and beyond.",
+    body: [
+      "Axom Car Rental offers outstation car rental from Guwahati for one-way trips, round trips and multi-day tours. Choose a compact car for two, or a 7-seater like the Maruti Suzuki Ertiga, Kia Carens or Toyota Innova Crysta for families and groups.",
+      "Popular routes include Guwahati to Shillong (about 100 km), Cherrapunji and Dawki in Meghalaya, Kaziranga National Park (roughly 200 km), Pobitora, Manas and the long mountain road to Tawang in Arunachal Pradesh, which needs an Inner Line Permit for most Indian visitors.",
+      "Outstation travel is allowed for selected self-drive cars, and every route can also be booked with an experienced driver. Tell us your dates, places and number of travellers on WhatsApp and we will suggest the right car and share a quote.",
+    ],
+    highlights: [
+      "One-way, round trip or multi-day",
+      "Self-drive or with driver",
+      "Meghalaya, Kaziranga, Arunachal and more",
+      "5-seaters and 7-seater MUVs",
+      "Pick-up from Guwahati Airport or city",
+    ],
+    vehicles: "cars",
+    vehiclesHeading: "Cars for outstation trips from Guwahati",
+    faqs: [
+      {
+        question: "Can I take a rental car outside Assam?",
+        answer: "Yes, outstation travel is allowed for selected cars. Tell us your route while booking so we can suggest the right vehicle and help with permits where required.",
+      },
+      {
+        question: "Do I need a permit to drive to Tawang or Arunachal Pradesh?",
+        answer: "Most Indian visitors need an Inner Line Permit (ILP) for Arunachal Pradesh, which can be applied for online on the official eILP portal.",
+      },
+      {
+        question: "Are tolls and interstate taxes included?",
+        answer: "No. Tolls, parking fees and interstate taxes are paid separately during the trip.",
       },
     ],
   },

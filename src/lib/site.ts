@@ -1,5 +1,6 @@
 export const site = {
   name: "Axom Car Rental",
+  legalName: "Axom Car and Bike Rental",
   tagline: "Car and Bike Rental",
   url: "https://axomcarrental.com",
   domain: "axomcarrental.com",
@@ -12,6 +13,8 @@ export const site = {
   city: "Guwahati, Assam",
   gaId: "G-T9Z3RHHG0Y",
 };
+
+export const ogImage = { url: "/opengraph-image.jpg", width: 1200, height: 630, alt: "Axom Car and Bike Rental, Guwahati" };
 
 export const whatsappLink = (text?: string) =>
   `https://wa.me/${site.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ""}`;

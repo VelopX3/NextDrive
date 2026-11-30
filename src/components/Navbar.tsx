@@ -37,8 +37,11 @@ export default function Navbar() {
             <Link href="/#gallery" className="transition-colors hover:text-primary">
               Gallery
             </Link>
-            <Link href="/#contact" className="transition-colors hover:text-primary">
-              Contacts
+            <Link href="/guides/" className="transition-colors hover:text-primary">
+              Guides
+            </Link>
+            <Link href="/contact/" className="transition-colors hover:text-primary">
+              Contact
             </Link>
           </nav>
         </div>
@@ -69,8 +72,11 @@ export default function Navbar() {
             <Link href="/#gallery" onClick={() => setIsOpen(false)} className="transition-colors hover:text-primary">
               Gallery
             </Link>
-            <Link href="/#contact" onClick={() => setIsOpen(false)} className="transition-colors hover:text-primary">
-              Contacts
+            <Link href="/guides/" onClick={() => setIsOpen(false)} className="transition-colors hover:text-primary">
+              Guides
+            </Link>
+            <Link href="/contact/" onClick={() => setIsOpen(false)} className="transition-colors hover:text-primary">
+              Contact
             </Link>
           </nav>
           

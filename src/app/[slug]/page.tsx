@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CheckCircle2, MessageCircle, Phone } from "lucide-react";
-import Navbar from "@/components/Navbar";
+import { CheckCircle2 } from "lucide-react";
+import PageHero from "@/components/PageHero";
+import RichText from "@/components/RichText";
 import Footer from "@/components/Footer";
 import FloatingButton from "@/components/FloatingButton";
 import CarCard from "@/components/CarCard";
 import BikeCard from "@/components/BikeCard";
 import { landingPages, getLandingPage } from "@/lib/landing";
 import { seedCars, seedBikes } from "@/lib/data";
-import { site, whatsappLink } from "@/lib/site";
+import { site, ogImage } from "@/lib/site";
+import { guides } from "@/lib/guides";
 
 export const dynamicParams = false;
 
@@ -26,8 +28,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: page.title,
     description: page.description,
     alternates: { canonical: url },
-    openGraph: { type: "website", url, siteName: site.name, title: page.title, description: page.description, locale: "en_IN" },
-    twitter: { card: "summary_large_image", title: page.title, description: page.description },
+    openGraph: { type: "website", url, siteName: site.name, title: page.title, description: page.description, locale: "en_IN", images: [ogImage] },
+    twitter: { card: "summary_large_image", title: page.title, description: page.description, images: [ogImage.url] },
   };
 }
 
@@ -72,34 +74,17 @@ export default async function LandingRoute({ params }: { params: Promise<{ slug:
     <div className="bg-background min-h-screen">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
 
-      <div className="relative bg-black overflow-hidden">
-        <div className="absolute inset-0 bg-[url('/hero-poster.jpg')] bg-cover bg-center opacity-40" aria-hidden="true" />
-        <div className="relative z-10 container mx-auto px-4 lg:px-20 pt-32 pb-16 md:pt-40 md:pb-24">
-          <nav aria-label="Breadcrumb" className="text-sm text-white/60 mb-4">
-            <Link href="/" className="hover:text-white">Home</Link> <span aria-hidden="true">/</span> <span className="text-white/90">{page.h1}</span>
-          </nav>
-          <h1 className="font-bold text-white leading-[1.1] max-w-3xl" style={{ fontSize: "clamp(2.25rem, 4vw + 1rem, 4rem)" }}>
-            {page.h1}
-          </h1>
-          <p className="text-white/90 mt-4 md:mt-6 max-w-2xl text-base md:text-lg font-medium">{page.lead}</p>
-          <div className="flex flex-wrap gap-3 mt-8">
-            <a href={whatsappLink(`Hi Axom Car Rental, I'm interested in ${page.navLabel.toLowerCase()}.`)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-full font-bold hover:bg-red-700 transition-colors">
-              <MessageCircle className="w-5 h-5" /> Book on WhatsApp
-            </a>
-            <a href={`tel:${site.phone}`} className="inline-flex items-center gap-2 bg-white text-zinc-900 px-6 py-3 rounded-full font-bold hover:bg-zinc-100 transition-colors">
-              <Phone className="w-5 h-5" /> {site.phoneDisplay}
-            </a>
-          </div>
-        </div>
-        <div className="absolute top-0 left-0 right-0 z-50">
-          <Navbar />
-        </div>
-      </div>
+      <PageHero
+        h1={page.h1}
+        lead={page.lead}
+        crumbs={[{ name: page.h1 }]}
+        whatsappText={`Hi Axom Car Rental, I'm interested in ${page.navLabel.toLowerCase()}.`}
+      />
 
       <main className="pb-20">
         <section className="container mx-auto px-4 lg:px-20 py-16 grid gap-10 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-4 text-zinc-600 leading-relaxed text-base md:text-lg">
-            {page.body.map((p, i) => <p key={i}>{p}</p>)}
+            {page.body.map((p, i) => <p key={i}><RichText text={p} /></p>)}
           </div>
           <ul className="bg-white rounded-3xl p-6 border border-zinc-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)] space-y-3 h-fit">
             {page.highlights.map((h) => (
@@ -133,6 +118,19 @@ export default async function LandingRoute({ params }: { params: Promise<{ slug:
               </details>
             ))}
           </div>
+        </section>
+
+        <section className="container mx-auto px-4 lg:px-20 pb-12">
+          <h2 className="text-xl font-bold mb-4">Helpful guides</h2>
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {guides.map((g) => (
+              <li key={g.slug}>
+                <Link href={`/guides/${g.slug}/`} className="block bg-white border border-zinc-200 rounded-2xl px-5 py-4 font-semibold text-zinc-800 hover:border-primary hover:text-primary transition-colors">
+                  {g.h1}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section className="container mx-auto px-4 lg:px-20 pb-4">
