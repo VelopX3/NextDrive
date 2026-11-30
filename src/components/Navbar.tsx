@@ -28,16 +28,16 @@ export default function Navbar() {
           
           {/* Desktop Nav */}
           <nav className="hidden md:flex items-center gap-8 text-sm font-bold text-white/90">
-            <Link href="#fleet" className="transition-colors hover:text-primary">
+            <Link href="/#fleet" className="transition-colors hover:text-primary">
               Our fleet
             </Link>
-            <Link href="#bikes" className="transition-colors hover:text-primary">
+            <Link href="/#bikes" className="transition-colors hover:text-primary">
               Bikes
             </Link>
-            <Link href="#gallery" className="transition-colors hover:text-primary">
+            <Link href="/#gallery" className="transition-colors hover:text-primary">
               Gallery
             </Link>
-            <Link href="#contact" className="transition-colors hover:text-primary">
+            <Link href="/#contact" className="transition-colors hover:text-primary">
               Contacts
             </Link>
           </nav>
@@ -60,16 +60,16 @@ export default function Navbar() {
       {isOpen && (
         <div className="md:hidden absolute top-full left-0 w-full bg-black/90 backdrop-blur-md flex flex-col p-6 shadow-xl border-t border-white/10">
           <nav className="flex flex-col gap-6 text-base font-bold text-white/90 mb-8">
-            <Link href="#fleet" onClick={() => setIsOpen(false)} className="transition-colors hover:text-primary">
+            <Link href="/#fleet" onClick={() => setIsOpen(false)} className="transition-colors hover:text-primary">
               Our fleet
             </Link>
-            <Link href="#bikes" onClick={() => setIsOpen(false)} className="transition-colors hover:text-primary">
+            <Link href="/#bikes" onClick={() => setIsOpen(false)} className="transition-colors hover:text-primary">
               Bikes
             </Link>
-            <Link href="#gallery" onClick={() => setIsOpen(false)} className="transition-colors hover:text-primary">
+            <Link href="/#gallery" onClick={() => setIsOpen(false)} className="transition-colors hover:text-primary">
               Gallery
             </Link>
-            <Link href="#contact" onClick={() => setIsOpen(false)} className="transition-colors hover:text-primary">
+            <Link href="/#contact" onClick={() => setIsOpen(false)} className="transition-colors hover:text-primary">
               Contacts
             </Link>
           </nav>

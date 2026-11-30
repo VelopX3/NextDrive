@@ -1,5 +1,7 @@
 import { Camera, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import Link from "next/link";
 import { site, whatsappLink } from "@/lib/site";
+import { landingPages } from "@/lib/landing";
 
 export default function Footer() {
   return (
@@ -44,6 +46,17 @@ export default function Footer() {
             <MessageCircle className="w-4 h-4 text-primary" /> WhatsApp {site.phoneDisplay}
           </a>
         </div>
+      </div>
+
+      <div className="container mx-auto px-4 lg:px-20 mt-10">
+        <p className="text-xs font-bold uppercase tracking-widest text-white/40 mb-3 text-center md:text-left">Rentals in Guwahati</p>
+        <ul className="flex flex-wrap justify-center md:justify-start gap-x-6 gap-y-2 text-sm text-white/70">
+          {landingPages.map((p) => (
+            <li key={p.slug}>
+              <Link href={`/${p.slug}/`} className="hover:text-primary transition-colors">{p.navLabel}</Link>
+            </li>
+          ))}
+        </ul>
       </div>
 
       <div className="container mx-auto px-4 lg:px-20 mt-10 pt-6 border-t border-white/10 text-center text-xs text-white/40">

@@ -12,6 +12,7 @@ import Faq from "@/components/Faq";
 import { BadgeTag } from "@/components/ui/badge-tag";
 import { seedCars, seedBikes } from "@/lib/data";
 import { MapPin, Calendar, Search } from "lucide-react";
+import Link from "next/link";
 
 export default function Home() {
   const [location, setLocation] = useState("");
@@ -186,15 +187,16 @@ export default function Home() {
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {[
-                { title: "Self Drive Cars", text: "Drive on your own terms. Pick a Swift, Dzire, i20, Creta, Thar or Innova and explore Guwahati at your pace." },
-                { title: "Car Rental with Driver", text: "Relax with an experienced local chauffeur for airport transfers, weddings, business travel and sightseeing." },
-                { title: "Outstation Trips", text: "Comfortable long drives from Guwahati to Shillong, Cherrapunji, Kaziranga, Tawang and across the Northeast." },
-                { title: "Bike & Scooty Rental", text: "Royal Enfield Classic 350 and Himalayan, Pulsar, Apache and Activa on rent by the day." },
+                { title: "Self Drive Cars", href: "/self-drive-car-rental-guwahati/", text: "Drive on your own terms. Pick a Swift, Dzire, i20, Creta, Thar or Innova and explore Guwahati at your pace." },
+                { title: "Car Rental with Driver", href: "/car-rental-with-driver-guwahati/", text: "Relax with an experienced local chauffeur for airport transfers, weddings, business travel and sightseeing." },
+                { title: "Outstation Trips", href: "/guwahati-to-shillong-car-rental/", text: "Comfortable long drives from Guwahati to Shillong, Cherrapunji, Kaziranga, Tawang and across the Northeast." },
+                { title: "Bike & Scooty Rental", href: "/bike-rental-guwahati/", text: "Royal Enfield Classic 350 and Himalayan, Pulsar, Apache and Activa on rent by the day." },
               ].map((item) => (
-                <div key={item.title} className="bg-white rounded-3xl p-6 border border-zinc-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
-                  <h3 className="text-lg font-bold mb-2">{item.title}</h3>
+                <Link key={item.title} href={item.href} className="group bg-white rounded-3xl p-6 border border-zinc-100 shadow-[0_8px_30px_rgb(0,0,0,0.04)] hover:border-primary transition-colors">
+                  <h3 className="text-lg font-bold mb-2 group-hover:text-primary transition-colors">{item.title}</h3>
                   <p className="text-sm text-zinc-500 leading-relaxed">{item.text}</p>
-                </div>
+                  <span className="inline-block mt-3 text-sm font-semibold text-primary">Learn more →</span>
+                </Link>
               ))}
             </div>
           </div>
