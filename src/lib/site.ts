@@ -1,6 +1,8 @@
 export const site = {
   name: "Axom Car Rental",
   legalName: "Axom Car and Bike Rental",
+  // Spellings people type when searching for the brand.
+  altNames: ["axomcarrental", "AxomCarRental", "axomcarrental.com", "Axom Car and Bike Rental"],
   tagline: "Car and Bike Rental",
   url: "https://axomcarrental.com",
   domain: "axomcarrental.com",

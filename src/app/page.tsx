@@ -218,7 +218,7 @@ export default function Home() {
               <p className="text-xs text-zinc-500 uppercase font-bold tracking-widest mb-2">Why choose Axom?</p>
               <h2 className="text-3xl font-bold">Self Drive &amp; Chauffeur Car Rental in Guwahati</h2>
               <p className="text-zinc-500 mt-3">
-                Axom Car Rental is a local car and bike rental in Guwahati, Assam. Rent a well-maintained hatchback,
+                Axom Car Rental (axomcarrental.com), also known as Axom Car and Bike Rental, is a local car and bike rental in Guwahati, Assam. Rent a well-maintained hatchback,
                 sedan, SUV or MUV for city travel, business meetings, family trips or a road trip across the Northeast,
                 with 24/7 support on call and WhatsApp.
               </p>

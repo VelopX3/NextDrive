@@ -19,7 +19,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: "Car Rental in Guwahati | Self Drive Cars & Bikes | Axom",
+  title: "Axom Car Rental Guwahati | Self Drive Car & Bike Rental",
   description:
     "Self-drive & chauffeur car rental and bike rental in Guwahati from ₹600/day. Swift, Innova, Ertiga, Royal Enfield & more. Doorstep & airport delivery.",
   keywords: [
@@ -35,13 +35,13 @@ export const metadata: Metadata = {
     type: "website",
     url: site.url,
     siteName: site.name,
-    title: "Car Rental in Guwahati | Self Drive Cars & Bikes | Axom",
+    title: "Axom Car Rental Guwahati | Self Drive Car & Bike Rental",
     description: "Self-drive and chauffeur-driven cars and bikes on rent in Guwahati, Assam.",
     locale: "en_IN",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Car Rental in Guwahati | Self Drive Cars & Bikes | Axom",
+    title: "Axom Car Rental Guwahati | Self Drive Car & Bike Rental",
     description: "Self-drive and chauffeur-driven cars and bikes on rent in Guwahati, Assam.",
   },
   robots: { index: true, follow: true },

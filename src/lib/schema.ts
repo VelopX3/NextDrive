@@ -16,7 +16,8 @@ export const jsonLd = [
     "@type": "AutoRental",
     "@id": `${site.url}/#business`,
     name: site.legalName,
-    alternateName: site.name,
+    alternateName: [site.name, ...site.altNames.filter((n) => n !== site.legalName)],
+    slogan: "Car and bike rental in Guwahati",
     url: site.url,
     logo: `${site.url}/logo.png`,
     image: `${site.url}/opengraph-image.jpg`,
@@ -42,6 +43,7 @@ export const jsonLd = [
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    alternateName: site.altNames,
     "@id": `${site.url}/#website`,
     name: site.name,
     url: site.url,
